@@ -1,3 +1,5 @@
+import 'package:ecommerce/core/constant/routes.dart';
+import 'package:ecommerce/data/source/onboarding_static.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
@@ -12,6 +14,10 @@ class OnboardingControllerImp extends OnboardingController{
 
   @override
   next() {
+
+    if(currentPage == onBoardingList.length -1 ){
+      Get.offAllNamed(AppRoute.login);
+    }
     currentPage ++ ;
  pageController.animateToPage(currentPage, duration: Duration(microseconds: 990), curve: Curves.easeInOut);
   }

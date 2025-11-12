@@ -1,5 +1,6 @@
 import 'package:ecommerce/controller/onboarding_controller.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constant/appcolor.dart';
 import '../../../data/source/onboarding_static.dart';
@@ -18,10 +19,7 @@ class SliderOnboarding extends GetView<OnboardingControllerImp> {
         children: [
           Text(
             onBoardingList[i].title!,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 20,
-            ),
+            style: Theme.of(context).textTheme.headlineLarge,
           ),
           SizedBox(height: 80,),
           Image.asset(onBoardingList[i].image!,width: 200,height: 200,fit: BoxFit.fill,),
@@ -31,10 +29,7 @@ class SliderOnboarding extends GetView<OnboardingControllerImp> {
             alignment: Alignment.center,
             child: Text(onBoardingList[i].body!,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                height: 2,
-                color: AppColor.grey,
-              ),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),
         ],
