@@ -1,6 +1,8 @@
-import 'package:ecommerce/view/screen/onboardin.dart';
+import 'package:ecommerce/core/localization/translation.dart';
+import 'package:ecommerce/view/screen/language.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_pickers/image_pickers.dart' hide Language;
 
 import 'core/constant/appcolor.dart';
 import 'routes.dart';
@@ -16,9 +18,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      translations: MyTranslation(),
       debugShowCheckedModeBanner: false,
       title: "Ecommerce",
       theme: ThemeData(
+        fontFamily: "PlayfairDisplay",
         textTheme: TextTheme(
           headlineLarge: TextStyle(
             fontWeight: FontWeight.bold,
@@ -31,7 +35,7 @@ class MyApp extends StatelessWidget {
         ),
         primarySwatch: Colors.blue,
       ),
-      home:const Onboarding(),
+      home: Language(),
       routes: routes,
     );
   }

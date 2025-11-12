@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import '../../core/constant/appcolor.dart';
 import '../widget/onboarding/custembutton.dart';
 import '../widget/onboarding/custemslideronbiarding.dart';
 import '../widget/onboarding/dotcontroller.dart';
@@ -14,8 +15,9 @@ class Onboarding extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(OnboardingControllerImp());
     return Scaffold(
+      backgroundColor: AppColor.backgroundColor,
       body: SafeArea(
-          child: Column(
+          child:Column(
             children: [
               Expanded(
                 flex: 3,

@@ -2,7 +2,6 @@ import 'package:ecommerce/controller/onboarding_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/constant/appcolor.dart';
 import '../../../data/source/onboarding_static.dart';
 
 class SliderOnboarding extends GetView<OnboardingControllerImp> {
@@ -17,14 +16,15 @@ class SliderOnboarding extends GetView<OnboardingControllerImp> {
       itemCount: onBoardingList.length,
       itemBuilder: (context, i) => Column(
         children: [
+          Container(
+              child: Image.asset(onBoardingList[i].image!,width: 300,height: 300,fit: BoxFit.fill,)),
+          SizedBox(height: 30),
           Text(
             onBoardingList[i].title!,
             style: Theme.of(context).textTheme.headlineLarge,
           ),
-          SizedBox(height: 80,),
-          Image.asset(onBoardingList[i].image!,width: 200,height: 200,fit: BoxFit.fill,),
-          SizedBox(height: 60),
           Container(
+            padding: EdgeInsets.only(top: 10),
             width: double.infinity,
             alignment: Alignment.center,
             child: Text(onBoardingList[i].body!,

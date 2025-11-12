@@ -8,23 +8,26 @@ class DotController extends StatelessWidget {
   const DotController({super.key});
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<OnboardingControllerImp>(builder: (controller) => Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        ...List.generate(
-          onBoardingList.length,
-              (index) => AnimatedContainer(duration: const Duration(microseconds: 900),
-            margin: EdgeInsets.only(right: 5),
-            width: controller.currentPage==index ? 20 : 8 ,
-            height: 5,
-            decoration: BoxDecoration(
-                color: controller.currentPage == index ? AppColor.primaryColor : AppColor.grey,
-                borderRadius: BorderRadius.circular(10)
+    return Container(
+      padding: EdgeInsets.only(top: 20),
+      child: GetBuilder<OnboardingControllerImp>(builder: (controller) => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          ...List.generate(
+            onBoardingList.length,
+                (index) => AnimatedContainer(duration: const Duration(microseconds: 900),
+              margin: EdgeInsets.only(right: 5),
+              width: controller.currentPage==index ? 20 : 8 ,
+              height: 5,
+              decoration: BoxDecoration(
+                  color: controller.currentPage == index ? AppColor.primaryColor : AppColor.grey,
+                  borderRadius: BorderRadius.circular(10)
+              ),
             ),
           ),
-        ),
-      ],
-    )
+        ],
+      )
+      ),
     );
   }
 }
