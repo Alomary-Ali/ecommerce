@@ -1,59 +1,59 @@
 # ecommerce
 
-A Flutter application scaffold for an early e-commerce UI concept. The current codebase contains a language-selection entry screen, onboarding UI and static onboarding copy, localization strings, and a placeholder login screen. It is not yet a complete or connected e-commerce application.
+**هيكل أولي لتطبيق Flutter بفكرة متجر إلكتروني.** يحتوي المستودع حالياً على شاشة اختيار لغة، وواجهات تمهيدية (Onboarding)، ونصوص ترجمة، وشاشة تسجيل دخول تجريبية. لكنه ليس متجراً إلكترونياً مكتملاً أو متصلاً بخدمات خلفية حتى الآن.
 
-**Languages:** [English](README.md) | [العربية](README.ar.md)
+**اللغات:** [العربية](README.ar.md) | [English](README.md)
 
-## Current project state
+## الحالة الحالية للمشروع
 
-The repository currently includes:
+يتضمن الكود الموجود حالياً:
 
-- A Flutter application entry point using GetMaterialApp.
-- GetX-based app routing and translation configuration.
-- Arabic and English translation maps.
-- A language-selection screen with Arabic and English options. The current button callbacks are empty, so language switching is not wired yet.
-- An onboarding screen, controller, page navigation widgets, and static onboarding content. The current language-selection screen does not yet connect to this onboarding flow.
-- A login route and login screen placeholder. The current login screen only renders placeholder text.
-- Flutter platform folders for Android, iOS, Linux, macOS, web, and Windows.
+- نقطة تشغيل لتطبيق Flutter باستخدام GetMaterialApp.
+- إعداد المسارات والترجمة بالاعتماد على GetX.
+- خرائط ترجمة عربية وإنجليزية.
+- شاشة لاختيار اللغة العربية أو الإنجليزية. معالجات أزرار الاختيار فارغة حالياً، لذلك لم يتم ربط التبديل الفعلي للغة.
+- شاشة Onboarding ووحدة تحكم وعناصر للتنقل بين الصفحات ومحتوى تمهيدي ثابت. شاشة اختيار اللغة الحالية لا تربط المستخدم بعد بمسار الـ Onboarding.
+- مسار لتسجيل الدخول وشاشة Login تجريبية لا تعرض حالياً سوى نص placeholder.
+- مجلدات منصات Flutter الخاصة بـ Android وiOS وLinux وmacOS والويب وWindows.
 
-**Not implemented or verified in the current source:** a working product catalog, cart, checkout, payment processing, order tracking, backend/API integration, or functional authentication. The dependencies listed in pubspec.yaml should not be interpreted as proof that these features are implemented.
+**غير المنفذ أو غير المثبت في المصدر الحالي:** كتالوج منتجات يعمل، وسلة مشتريات، وإتمام طلبات، ومعالجة مدفوعات، وتتبع طلبات، وتكامل API أو Backend، ومصادقة مستخدمين فعلية. وجود حزم لهذه المجالات في pubspec.yaml لا يعني أن وظائفها مكتملة أو مستخدمة.
 
-## Tech stack
+## التقنيات والحزم
 
-- Flutter / Dart (SDK constraint: ^3.9.2)
-- GetX for app setup, routing, and localization
-- intl and jiffy for date and localization-related utilities
-- Flutter Material and Cupertino widgets
-- Additional declared packages for networking, images, maps, Firebase, local storage, QR codes, and UI components
+- Flutter وDart، مع قيد SDK هو ^3.9.2.
+- GetX لإعداد التطبيق والمسارات والترجمة.
+- intl وjiffy لأدوات التواريخ والتوطين.
+- عناصر Flutter Material وCupertino.
+- حزم معلنة إضافية للشبكات والصور والخرائط وFirebase والتخزين المحلي ورموز QR ومكونات الواجهة.
 
-The presence of a dependency in pubspec.yaml does not necessarily mean it is currently used by a completed feature.
+وجود اعتماد في pubspec.yaml لا يثبت وحده وجود ميزة مكتملة تستخدمه.
 
-## Project structure
+## بنية المشروع
 
 ```text
 lib/
-├── controller/       # GetX controllers, including onboarding
+├── controller/       # وحدات التحكم، ومنها وحدة تحكم Onboarding
 ├── core/
-│   ├── constant/     # App constants and shared configuration
-│   ├── localization/ # Arabic and English translation maps
-│   └── services/     # Shared service setup
+│   ├── constant/     # الثوابت وإعدادات التطبيق المشتركة
+│   ├── localization/ # خرائط الترجمة العربية والإنجليزية
+│   └── services/     # إعداد الخدمات المشتركة
 ├── data/
-│   ├── model/        # Data models
-│   └── source/       # Static onboarding content
+│   ├── model/        # نماذج البيانات
+│   └── source/       # بيانات Onboarding الثابتة
 ├── view/
-│   ├── screen/       # Language, onboarding, and authentication screens
-│   └── widget/       # Reusable language and onboarding widgets
-├── main.dart         # Application entry point
-└── routes.dart       # Named route configuration
+│   ├── screen/       # شاشات اللغة والتهيئة والمصادقة
+│   └── widget/       # مكونات اللغة وOnboarding
+├── main.dart         # نقطة تشغيل التطبيق
+└── routes.dart       # تعريف المسارات
 ```
 
-## Getting started
+## بدء التشغيل
 
-### Requirements
+### المتطلبات
 
-Install Flutter with a Dart SDK compatible with the constraint in pubspec.yaml (^3.9.2).
+ثبّت Flutter بإصدار Dart متوافق مع القيد المحدد في pubspec.yaml (^3.9.2).
 
-### Setup
+### الإعداد والتشغيل
 
 ```bash
 git clone https://github.com/Alomary-Ali/ecommerce.git
@@ -62,23 +62,23 @@ flutter pub get
 flutter run
 ```
 
-Choose a device or emulator configured in your local Flutter installation.
+اختر جهازاً فعلياً أو محاكياً تم إعداده ضمن بيئة Flutter المحلية.
 
-## Useful commands
+## أوامر مفيدة
 
 ```bash
-flutter pub get       # Install dependencies
-flutter analyze      # Run static analysis
-flutter test         # Run the test suite
-flutter run          # Launch the app
+flutter pub get       # تثبيت الاعتمادات
+flutter analyze      # إجراء التحليل الساكن
+flutter test         # تشغيل الاختبارات
+flutter run          # تشغيل التطبيق
 ```
 
-These are project workflow commands; no analysis, test, or build result is claimed by this README.
+هذه أوامر مقترحة وفق سير عمل Flutter، ولا يعني ذكرها أن التحليل أو الاختبارات أو البناء قد نُفذت أو نجحت.
 
-## Development status
+## حالة التطوير والخطوات التالية
 
-This repository is an early-stage learning/prototype project. The next implementation work should connect the language selector to localization state, wire the onboarding flow, replace the login placeholder with a real screen, and only then document any completed commerce or service integrations.
+المستودع في مرحلة مبكرة من التطوير والتجربة. من الخطوات المنطقية التالية ربط اختيار اللغة بحالة التوطين، وتوصيل شاشة اللغة بتدفق Onboarding، واستبدال شاشة تسجيل الدخول التجريبية بواجهة فعلية. بعد تنفيذ وظائف التجارة أو التكاملات والتحقق منها يمكن توثيقها بوصفها ميزات مكتملة.
 
-## License
+## الترخيص
 
-No repository license file was present in the inspected root listing. Confirm the intended license before redistributing or publishing the project as an open-source package.
+لم يظهر ملف ترخيص في قائمة الملفات الأساسية التي تمت مراجعتها. ينبغي تحديد الترخيص المقصود وإضافته قبل إعادة توزيع المشروع أو نشره كمشروع مفتوح المصدر.
